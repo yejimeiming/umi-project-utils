@@ -1,3 +1,7 @@
+export interface ParseUmiRouteOptions {
+  cwd?: string;
+}
+
 /**
  * umi 运行时文件 src/.umi/core/route.tsx 解析后的数据
  */

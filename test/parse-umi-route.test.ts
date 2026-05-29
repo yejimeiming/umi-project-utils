@@ -9,14 +9,14 @@ import {
 import { parseUmiRoute } from '../src/parse-umi-route';
 import type { UmiRoute } from '../src/types';
 
-const tempDirName = 'umi-project-utils__test';
+const tmpDirName = 'umi-project-utils__test';
 
 /**
  * Helper to create a temporary project directory with route.tsx fixture
  * 创建临时项目目录并放置 route.tsx fixture 的辅助函数
  */
 function createTempProject(fixtureName: string): string {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), tempDirName));
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), tmpDirName));
   const targetDir = path.join(tmpDir, 'src', '.umi', 'core');
   fs.mkdirSync(targetDir, { recursive: true });
   fs.copyFileSync(
@@ -33,7 +33,7 @@ describe('parseUmiRoute', () => {
     const cwd = createTempProject('umi__core__route-dynamic.tsx');
 
     // Act / 执行
-    const routes = await parseUmiRoute(cwd);
+    const routes = await parseUmiRoute({ cwd });
 
     // Assert: verify route count / 断言：验证路由数量
     expect(Object.keys(routes)).toHaveLength(10);
@@ -66,7 +66,7 @@ describe('parseUmiRoute', () => {
   it('should throw when route.tsx does not contain `const routes = {...} as const`', async () => {
     // Arrange: create a temp project with malformed route.tsx
     // 准备：创建包含错误格式 route.tsx 的临时项目
-    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), tempDirName));
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), tmpDirName));
     const targetDir = path.join(tmpDir, 'src', '.umi', 'core');
     fs.mkdirSync(targetDir, { recursive: true });
     fs.writeFileSync(
@@ -75,7 +75,7 @@ describe('parseUmiRoute', () => {
     );
 
     // Act & Assert / 执行并断言
-    await expect(parseUmiRoute(tmpDir)).rejects.toThrow(
+    await expect(parseUmiRoute({ cwd: tmpDir })).rejects.toThrow(
       'Failed to parse routes: cannot find `const routes = {...} as const`',
     );
   });
@@ -83,7 +83,7 @@ describe('parseUmiRoute', () => {
   it('should throw when route.tsx does not contain routeComponents block', async () => {
     // Arrange: create a temp project with missing routeComponents
     // 准备：创建缺少 routeComponents 的临时项目
-    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), tempDirName));
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), tmpDirName));
     const targetDir = path.join(tmpDir, 'src', '.umi', 'core');
     fs.mkdirSync(targetDir, { recursive: true });
     fs.writeFileSync(
@@ -95,7 +95,7 @@ describe('parseUmiRoute', () => {
     );
 
     // Act & Assert / 执行并断言
-    await expect(parseUmiRoute(tmpDir)).rejects.toThrow(
+    await expect(parseUmiRoute({ cwd: tmpDir })).rejects.toThrow(
       'Failed to parse routeComponents: cannot find `routeComponents: {...}`',
     );
   });

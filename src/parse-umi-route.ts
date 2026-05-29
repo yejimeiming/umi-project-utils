@@ -1,6 +1,9 @@
 import fs from 'fs';
 import path from 'path';
-import type { UmiRoute } from './types';
+import type {
+  ParseUmiRouteOptions,
+  UmiRoute,
+} from './types';
 
 /**
  * Parse Umi generated route.tsx file, extract routes and routeComponents, then merge them.
@@ -19,9 +22,8 @@ import type { UmiRoute } from './types';
  * }
  * ```
  */
-export async function parseUmiRoute(
-  cwd: string,
-): Promise<Record<string, UmiRoute>> {
+export async function parseUmiRoute(options: ParseUmiRouteOptions): Promise<Record<string, UmiRoute>> {
+  const { cwd = process.cwd() } = options;
   const filePath = path.join(cwd, 'src/.umi/core/route.tsx');
   const code = fs.readFileSync(filePath, 'utf-8');
 
