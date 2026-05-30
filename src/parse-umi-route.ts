@@ -24,7 +24,10 @@ import type {
  */
 export async function parseUmiRoute(options: ParseUmiRouteOptions): Promise<Record<string, UmiRoute>> {
   const { cwd = process.cwd() } = options;
-  const filePath = path.join(cwd, 'src/.umi/core/route.tsx');
+  let filePath = path.join(cwd, 'src/.umi/core/route.tsx');
+  if (!fs.existsSync(filePath)) {
+    filePath = path.join(cwd, 'src/.umi-production/core/route.tsx');
+  }
   const code = fs.readFileSync(filePath, 'utf-8');
 
   // 1. Parse `const routes = {...} as const;` / 解析 routes 常量
